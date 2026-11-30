@@ -38,7 +38,8 @@
       const href = (src === here ? '' : src) + (sec ? '#' + sec.id : '');
       const tag = el.querySelector('.pub-tag');
       const text = lang => {
-        const title = clean(el.querySelector(`[data-news-title], .pub-title, .project-title.${lang}-text, h3.${lang}-text`));
+        const title = clean(el.querySelector(`[data-news-title].${lang}-text`) ||
+          el.querySelector(`[data-news-title], .pub-title, .project-title.${lang}-text, h3.${lang}-text, .com-link .${lang}-text`));
         const venue = tag ? clean(tag.querySelector(`.${lang}-text`) || tag) : '';
         return esc((venue ? venue + '. ' : '') + title);
       };
